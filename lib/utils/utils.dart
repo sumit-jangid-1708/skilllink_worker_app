@@ -24,7 +24,17 @@ class Utils {
   static successToast(String message) {
     Fluttertoast.showToast(
       msg: message,
-      backgroundColor: AppColor.success.withOpacity(0.9),
+      backgroundColor: AppColor.success.withValues(alpha: 0.9),
+      textColor: AppColor.white,
+      gravity: ToastGravity.BOTTOM,
+      toastLength: Toast.LENGTH_LONG,
+    );
+  }
+
+  static errorToast(String message) {
+    Fluttertoast.showToast(
+      msg: message,
+      backgroundColor: AppColor.red.withValues(alpha: 0.92),
       textColor: AppColor.white,
       gravity: ToastGravity.BOTTOM,
       toastLength: Toast.LENGTH_LONG,

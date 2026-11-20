@@ -19,7 +19,7 @@ class RequestTimeOut extends AppExceptions {
 }
 
 class ServerException extends AppExceptions {
-  ServerException([String? message]) : super(message, 'Internal Server Error');
+  ServerException([String? message]) : super(message, '');
 }
 
 class UnauthorizedException extends AppExceptions {

@@ -19,10 +19,11 @@ class _LoginScreenState extends State<LoginScreen> {
   final RxString phoneNumber = ''.obs;
   final RxInt countdown = 28.obs;
 
-  final List<TextEditingController> otpControllers =
-  List.generate(6, (_) => TextEditingController());
-  final List<FocusNode> otpFocusNodes =
-  List.generate(6, (_) => FocusNode());
+  final List<TextEditingController> otpControllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  );
+  final List<FocusNode> otpFocusNodes = List.generate(6, (_) => FocusNode());
 
   @override
   void initState() {
@@ -105,17 +106,21 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 48,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     "Welcome\nBack!",
-                                    style: theme.textTheme.headlineLarge?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      height: 1.2,
-                                    ),
+                                    style: theme.textTheme.headlineLarge
+                                        ?.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                          height: 1.2,
+                                        ),
                                   ),
                                   const SizedBox(height: 12),
                                   Text(
@@ -143,9 +148,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                           padding: const EdgeInsets.all(24),
-                          child: Obx(() => otpSent.value
-                              ? _buildOtpSection(context)
-                              : _buildPhoneSection(context)),
+                          child: Obx(
+                            () => otpSent.value
+                                ? _buildOtpSection(context)
+                                : _buildPhoneSection(context),
+                          ),
                         ),
                       ),
                     ],
@@ -207,10 +214,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.phone,
                 maxLength: 10,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
                 decoration: InputDecoration(
                   hintText: "Mobile Number",
-                  hintStyle: theme.textTheme.bodyLarge?.copyWith(color: colorScheme.onSurfaceVariant.withOpacity(0.6)),
+                  hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant.withOpacity(0.6),
+                  ),
                   filled: true,
                   fillColor: colorScheme.surfaceVariant.withOpacity(0.3),
                   border: OutlineInputBorder(
@@ -223,10 +234,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(color: colorScheme.primary, width: 2),
+                    borderSide: BorderSide(
+                      color: colorScheme.primary,
+                      width: 2,
+                    ),
                   ),
                   counterText: '',
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
                 ),
               ),
             ),
@@ -238,49 +255,56 @@ class _LoginScreenState extends State<LoginScreen> {
         SizedBox(
           width: double.infinity,
           height: 56,
-          child: Obx(() => FilledButton(
-            onPressed: authController.isLoading.value
-                ? null
-                : () {
-              if (_phoneController.text.length == 10) {
-                phoneNumber.value = _phoneController.text;
-                authController.sendOtp(_phoneController.text);
-              } else {
-                Get.snackbar(
-                  'Invalid Number',
-                  'Please enter a valid 10-digit phone number.',
-                  backgroundColor: colorScheme.errorContainer,
-                  colorText: colorScheme.onErrorContainer,
-                  snackPosition: SnackPosition.BOTTOM,
-                  margin: const EdgeInsets.all(16),
-                  borderRadius: 12,
-                );
-              }
-            },
-            style: FilledButton.styleFrom(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            ),
-            child: authController.isLoading.value
-                ? SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(
-                color: colorScheme.onPrimary,
-                strokeWidth: 2,
-              ),
-            )
-                : const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Send OTP",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          child: Obx(
+            () => FilledButton(
+              onPressed: authController.isLoading.value
+                  ? null
+                  : () {
+                      if (_phoneController.text.length == 10) {
+                        phoneNumber.value = _phoneController.text;
+                        authController.sendOtp(_phoneController.text);
+                      } else {
+                        Get.snackbar(
+                          'Invalid Number',
+                          'Please enter a valid 10-digit phone number.',
+                          backgroundColor: colorScheme.errorContainer,
+                          colorText: colorScheme.onErrorContainer,
+                          snackPosition: SnackPosition.BOTTOM,
+                          margin: const EdgeInsets.all(16),
+                          borderRadius: 12,
+                        );
+                      }
+                    },
+              style: FilledButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                SizedBox(width: 8),
-                Icon(Icons.arrow_forward, size: 20),
-              ],
+              ),
+              child: authController.isLoading.value
+                  ? SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        color: colorScheme.onPrimary,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Send OTP",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(Icons.arrow_forward, size: 20),
+                      ],
+                    ),
             ),
-          )),
+          ),
         ),
 
         const Spacer(),
@@ -289,17 +313,25 @@ class _LoginScreenState extends State<LoginScreen> {
           child: RichText(
             textAlign: TextAlign.center,
             text: TextSpan(
-              style: theme.textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant),
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
               children: [
                 const TextSpan(text: "By continuing, you agree to our "),
                 TextSpan(
                   text: "Terms",
-                  style: TextStyle(color: colorScheme.primary, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const TextSpan(text: " and "),
                 TextSpan(
                   text: "Privacy Policy",
-                  style: TextStyle(color: colorScheme.primary, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -323,18 +355,25 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Text(
                 "Verification Code",
-                style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 8),
               RichText(
                 textAlign: TextAlign.center,
                 text: TextSpan(
-                  style: theme.textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                   children: [
                     const TextSpan(text: "Enter the code sent to "),
                     TextSpan(
                       text: "+91 ${phoneNumber.value}",
-                      style: TextStyle(color: colorScheme.onSurface, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        color: colorScheme.onSurface,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ],
                 ),
@@ -342,6 +381,30 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
         ),
+
+        Obx(() {
+          final developmentOtp = authController.sendOtpModel.value?.otp;
+          if (developmentOtp == null || developmentOtp.isEmpty) {
+            return const SizedBox.shrink();
+          }
+          return Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(top: 18),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: colorScheme.tertiaryContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              'Development OTP: $developmentOtp',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: colorScheme.onTertiaryContainer,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          );
+        }),
 
         const SizedBox(height: 32),
 
@@ -355,20 +418,29 @@ class _LoginScreenState extends State<LoginScreen> {
         Center(
           child: Column(
             children: [
-              Obx(() => TextButton(
-                onPressed: (countdown.value > 0 || authController.isLoading.value) ? null : () {
-                  authController.sendOtp(phoneNumber.value);
-                },
-                child: Text(
-                  countdown.value > 0
-                      ? "Resend code in 00:${countdown.value.toString().padLeft(2, '0')}"
-                      : "Resend Code",
-                  style: TextStyle(
-                    color: (countdown.value > 0 || authController.isLoading.value) ? colorScheme.onSurfaceVariant : colorScheme.primary,
-                    fontWeight: FontWeight.bold,
+              Obx(
+                () => TextButton(
+                  onPressed:
+                      (countdown.value > 0 || authController.isLoading.value)
+                      ? null
+                      : () {
+                          authController.sendOtp(phoneNumber.value);
+                        },
+                  child: Text(
+                    countdown.value > 0
+                        ? "Resend code in 00:${countdown.value.toString().padLeft(2, '0')}"
+                        : "Resend Code",
+                    style: TextStyle(
+                      color:
+                          (countdown.value > 0 ||
+                              authController.isLoading.value)
+                          ? colorScheme.onSurfaceVariant
+                          : colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              )),
+              ),
             ],
           ),
         ),
@@ -378,46 +450,61 @@ class _LoginScreenState extends State<LoginScreen> {
         SizedBox(
           width: double.infinity,
           height: 56,
-          child: Obx(() => FilledButton(
-            onPressed: authController.isLoading.value ? null : () {
-              String otp = otpControllers.map((e) => e.text).join();
-              if (otp.length == 6) {
-                authController.verifyOtp(phoneNumber.value, otp);
-              } else {
-                Utils.snackBar("Invalid OTP", "Please enter the 6-digit verification code.");
-              }
-            },
-            style: FilledButton.styleFrom(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            ),
-            child: authController.isLoading.value
-                ? SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(
-                color: colorScheme.onPrimary,
-                strokeWidth: 2,
-              ),
-            )
-                : const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Verify & Continue",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          child: Obx(
+            () => FilledButton(
+              onPressed: authController.isLoading.value
+                  ? null
+                  : () {
+                      String otp = otpControllers.map((e) => e.text).join();
+                      if (otp.length == 6) {
+                        authController.verifyOtp(phoneNumber.value, otp);
+                      } else {
+                        Utils.snackBar(
+                          "Invalid OTP",
+                          "Please enter the 6-digit verification code.",
+                        );
+                      }
+                    },
+              style: FilledButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                SizedBox(width: 8),
-                Icon(Icons.check_circle_outline, size: 20),
-              ],
+              ),
+              child: authController.isLoading.value
+                  ? SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        color: colorScheme.onPrimary,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Verify & Continue",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(Icons.check_circle_outline, size: 20),
+                      ],
+                    ),
             ),
-          )),
+          ),
         ),
 
         TextButton(
-          onPressed: authController.isLoading.value ? null : () {
-            otpSent.value = false;
-            authController.sendOtpModel.value = null; // Clear previous state
-          },
+          onPressed: authController.isLoading.value
+              ? null
+              : () {
+                  otpSent.value = false;
+                  authController.sendOtpModel.value =
+                      null; // Clear previous state
+                },
           style: TextButton.styleFrom(
             minimumSize: const Size(double.infinity, 48),
           ),
@@ -432,7 +519,9 @@ class _LoginScreenState extends State<LoginScreen> {
         Center(
           child: Text(
             "SkillLink Secure Verification",
-            style: theme.textTheme.labelSmall?.copyWith(color: colorScheme.onSurfaceVariant),
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
           ),
         ),
         const SizedBox(height: 16),

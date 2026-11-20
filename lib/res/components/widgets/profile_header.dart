@@ -9,7 +9,8 @@ class ProfileHeader extends StatelessWidget {
   final List<String> skills;
   final String jobsCount;
   final String rating;
-  final String acceptRate;
+  final String completionRate;
+  final String? photoUrl;
 
   const ProfileHeader({
     super.key,
@@ -21,7 +22,8 @@ class ProfileHeader extends StatelessWidget {
     this.skills = const ["Electrician", "AC Repair", "Wiring"],
     this.jobsCount = "28",
     this.rating = "4.8",
-    this.acceptRate = "98%",
+    this.completionRate = "—",
+    this.photoUrl,
   });
 
   @override
@@ -66,16 +68,19 @@ class ProfileHeader extends StatelessWidget {
                     width: 2,
                   ),
                 ),
-                child: Center(
-                  child: Text(
-                    initials,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+                child: photoUrl != null && photoUrl!.isNotEmpty
+                    ? ClipOval(
+                        child: Image.network(
+                          photoUrl!,
+                          width: 86,
+                          height: 86,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) => Center(
+                            child: Text(initials, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold)),
+                          ),
+                        ),
+                      )
+                    : Center(child: Text(initials, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.bold))),
               ),
               Positioned(
                 right: 2,
@@ -180,7 +185,7 @@ class ProfileHeader extends StatelessWidget {
                   color: Colors.white.withValues(alpha: 0.3),
                 ),
                 Expanded(
-                  child: _buildStatItem(acceptRate, "Accept"),
+                  child: _buildStatItem(completionRate, "Completion"),
                 ),
               ],
             ),

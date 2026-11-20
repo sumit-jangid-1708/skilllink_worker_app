@@ -1,30 +1,76 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:skilllink_worker/main.dart';
+import 'package:skilllink_worker/models/service_request_model.dart';
+import 'package:skilllink_worker/models/technician_profile_model.dart';
+import 'package:skilllink_worker/res/app_url/app_url.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('backend request payloads parse paginated and list responses', () {
+    final jobs = ServiceRequestModel.listFrom({
+      'count': 1,
+      'results': [
+        {
+          'id': 12,
+          'request_id': 'SL-20261129-abc',
+          'status': 'assigned',
+          'booking_type': 'company_managed',
+          'skill_category_name': 'Electrical',
+          'resolution_due_at': '2026-12-01T12:00:00Z',
+        },
+      ],
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(jobs, hasLength(1));
+    expect(jobs.single.id, 12);
+    expect(jobs.single.bookingType, 'company_managed');
+    expect(jobs.single.resolutionDueAt, '2026-12-01T12:00:00Z');
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('worker eligibility reflects backend controlled fields', () {
+    final completeProfessional = TechnicianProfileModel({
+      'is_active': true,
+      'worker_type': 'professional',
+      'verification_status': 'verified',
+      'is_profile_complete': true,
+      'is_available': true,
+    });
+    final unclassified = TechnicianProfileModel({
+      'is_active': true,
+      'worker_type': '',
+      'verification_status': 'pending',
+      'is_profile_complete': false,
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(completeProfessional.canReceiveJobs, isTrue);
+    expect(unclassified.isWorkerTypeClassified, isFalse);
+    expect(unclassified.canReceiveJobs, isFalse);
+    expect(unclassified.missingEditableFields, isNotEmpty);
+  });
+
+  test('worker app endpoint URLs match current Django routes', () {
+    expect(
+      AppUrl.technicianActiveJobs,
+      endsWith('/api/services/technician/active-jobs/'),
+    );
+    expect(
+      AppUrl.technicianIncoming,
+      endsWith('/api/services/technician/incoming/'),
+    );
+    expect(
+      AppUrl.contactCustomer(12),
+      endsWith('/api/services/requests/12/contacted/'),
+    );
+    expect(
+      AppUrl.onTheWay(12),
+      endsWith('/api/services/requests/12/on-the-way/'),
+    );
+    expect(AppUrl.arrived(12), endsWith('/api/services/requests/12/arrived/'));
+    expect(
+      AppUrl.verifyStartOtp(12),
+      endsWith('/api/services/requests/12/start/'),
+    );
+    expect(
+      AppUrl.completeWork(12),
+      endsWith('/api/services/requests/12/complete-work/'),
+    );
   });
 }
