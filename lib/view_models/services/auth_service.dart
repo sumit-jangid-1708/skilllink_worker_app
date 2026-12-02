@@ -17,6 +17,12 @@ class AuthService {
     return response;
   }
 
+  Future<dynamic> registerApi(Map<String, dynamic> data) async =>
+      _apiServices.postApi(data, AppUrl.register);
+
+  Future<dynamic> loginApi(Map<String, dynamic> data) async =>
+      _apiServices.postApi(data, AppUrl.login);
+
   Future<dynamic> getTechnicianProfileApi() async {
     return await _apiServices.getApi(AppUrl.technicianProfile);
   }

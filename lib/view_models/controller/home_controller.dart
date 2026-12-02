@@ -109,7 +109,13 @@ class HomeController extends GetxController with BaseController {
 
   Future<void> updateAvailability(bool value) async {
     if (isActionLoading.value) return;
-    if (!profileModel.isEligibleForJobs) {
+    if (profileModel.workerType != 'local') {
+      Utils.errorToast(
+        'Only independent local technicians can change availability in the app.',
+      );
+      return;
+    }
+    if (value && !profileModel.isEligibleForJobs) {
       Utils.errorToast(
         'Complete your profile and wait for admin verification before going online.',
       );

@@ -94,13 +94,16 @@ class ProfileScreen extends StatelessWidget {
                               ],
                             ),
                           ),
-                          Switch(
-                            value: available,
-                            onChanged: eligible
-                                ? controller.updateAvailability
-                                : null,
-                            activeTrackColor: const Color(0xFF2ECC71),
-                          ),
+                          if (workerType == 'local')
+                            Switch(
+                              value: available,
+                              onChanged: eligible || available
+                                  ? controller.updateAvailability
+                                  : null,
+                              activeTrackColor: const Color(0xFF2ECC71),
+                            )
+                          else
+                            const Text('Managed by SkillLink'),
                         ],
                       ),
                     ),
@@ -136,7 +139,11 @@ class ProfileScreen extends StatelessWidget {
                                   .missingEditableFields
                                   .isNotEmpty
                               ? 'Profile incomplete: ${controller.profileModel.missingEditableFields.join(', ')}'
-                              : 'Jobs are unavailable until SkillLink Admin classifies and verifies your profile.',
+                              : workerType == 'local'
+                              ? 'Complete your profile and get verified by SkillLink Admin before going online.'
+                              : workerType == 'professional'
+                              ? 'Jobs and availability are managed by SkillLink Admin.'
+                              : 'Waiting for SkillLink Admin to classify your worker account.',
                         ),
                       ),
                     const SizedBox(height: 16),

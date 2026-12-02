@@ -49,9 +49,15 @@ class ProfileController extends GetxController with BaseController {
   }
 
   Future<void> updateAvailability(bool value) async {
-    if (!profileModel.isEligibleForJobs) {
+    if (profileModel.workerType != 'local') {
       Utils.errorToast(
-        'Profile must be complete and verified before changing availability.',
+        'Only independent local technicians can change availability in the app.',
+      );
+      return;
+    }
+    if (value && !profileModel.isEligibleForJobs) {
+      Utils.errorToast(
+        'Complete your profile and wait for admin verification before going online.',
       );
       return;
     }

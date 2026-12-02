@@ -4,6 +4,8 @@ class AppUrl {
   static const String servicesBaseUrl = "$baseUrl/api/services";
   static const String sendOtp = "$authBaseUrl/send-otp/";
   static const String verifyOtp = "$authBaseUrl/verify-otp/";
+  static const String register = "$authBaseUrl/register/";
+  static const String login = "$authBaseUrl/login/";
   static const String technicianProfile = "$authBaseUrl/profile/technician/";
   static const String me = "$authBaseUrl/me/";
   static final String categories = "$servicesBaseUrl/categories/";
